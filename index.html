@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ГУП «УМНЫЙ ГОРОД»</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+width:100%;
+height:100vh;
+
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-family:"Times New Roman", serif;
+
+background:#000814;
+
+position:relative;
+}
+
+/* ===== ENERGY DIGITAL BACKGROUND ===== */
+
+.bg{
+
+position:fixed;
+inset:0;
+
+overflow:hidden;
+
+background:
+
+radial-gradient(circle at center, rgba(0,255,255,.18), transparent 25%),
+
+linear-gradient(
+135deg,
+#000814 0%,
+#04162d 35%,
+#020814 70%,
+#000000 100%
+);
+
+z-index:0;
+}
+
+/* ГЛАВНОЕ ЯДРО */
+
+.core{
+
+position:absolute;
+
+width:500px;
+height:500px;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+circle,
+rgba(0,255,255,.35),
+rgba(0,255,255,.08),
+transparent 70%
+);
+
+filter:blur(2px);
+
+animation:corePulse 4s ease-in-out infinite;
+}
+
+@keyframes corePulse{
+
+0%,100%{
+transform:translate(-50%,-50%) scale(1);
+}
+
+50%{
+transform:translate(-50%,-50%) scale(1.15);
+}
+
+}
+
+/* ЭНЕРГЕТИЧЕСКИЕ КОЛЬЦА */
+
+.ring{
+
+position:absolute;
+
+border-radius:50%;
+
+border:1px solid rgba(0,255,255,.15);
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+animation:rotateRing linear infinite;
+}
+
+.ring:nth-child(2){
+
+width:350px;
+height:350px;
+
+animation-duration:10s;
+}
+
+.ring:nth-child(3){
+
+width:550px;
+height:550px;
+
+animation-duration:16s;
+animation-direction:reverse;
+}
+
+.ring:nth-child(4){
+
+width:800px;
+height:800px;
+
+animation-duration:22s;
+}
+
+@keyframes rotateRing{
+
+from{
+transform:translate(-50%,-50%) rotate(0deg);
+}
+
+to{
+transform:translate(-50%,-50%) rotate(360deg);
+}
+
+}
+
+/* ЛЕТАЮЩИЕ ЛИНИИ */
+
+.energy-line{
+
+position:absolute;
+
+width:600px;
+height:2px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+#00eaff,
+#ffd45c,
+transparent
+);
+
+box-shadow:
+
+0 0 25px #00eaff,
+0 0 45px rgba(255,212,92,.7);
+
+opacity:.7;
+
+animation:lineMove 5s linear infinite;
+}
+
+.energy-line:nth-child(5){
+
+top:20%;
+left:-650px;
+}
+
+.energy-line:nth-child(6){
+
+top:40%;
+left:-650px;
+
+animation-delay:1s;
+}
+
+.energy-line:nth-child(7){
+
+top:60%;
+left:-650px;
+
+animation-delay:2s;
+}
+
+.energy-line:nth-child(8){
+
+top:80%;
+left:-650px;
+
+animation-delay:3s;
+}
+
+@keyframes lineMove{
+
+from{
+transform:translateX(0);
+}
+
+to{
+transform:translateX(220vw);
+}
+
+}
+
+/* ЧАСТИЦЫ */
+
+.particle{
+
+position:absolute;
+
+width:8px;
+height:8px;
+
+border-radius:50%;
+
+background:#00eaff;
+
+box-shadow:
+
+0 0 20px #00eaff,
+0 0 40px rgba(255,212,92,.7);
+
+animation:particleFloat 6s ease-in-out infinite;
+}
+
+.particle:nth-child(9){
+
+left:10%;
+top:70%;
+animation-delay:0s;
+}
+
+.particle:nth-child(10){
+
+left:25%;
+top:20%;
+animation-delay:1s;
+}
+
+.particle:nth-child(11){
+
+left:50%;
+top:85%;
+animation-delay:2s;
+}
+
+.particle:nth-child(12){
+
+left:75%;
+top:25%;
+animation-delay:3s;
+}
+
+.particle:nth-child(13){
+
+left:90%;
+top:60%;
+animation-delay:4s;
+}
+
+@keyframes particleFloat{
+
+0%,100%{
+transform:translateY(0) scale(1);
+opacity:.4;
+}
+
+50%{
+transform:translateY(-50px) scale(2.5);
+opacity:1;
+}
+
+}
+
+/* КОНТЕНТ */
+
+.container{
+
+position:relative;
+
+z-index:2;
+
+width:100%;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:40px;
+}
+
+/* ЛОГО */
+
+.logos{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+gap:120px;
+
+flex-wrap:wrap;
+
+margin-bottom:50px;
+}
+
+.logos img{
+
+width:340px;
+max-width:40vw;
+
+filter:
+
+drop-shadow(0 0 30px rgba(255,255,255,.25))
+drop-shadow(0 0 45px rgba(0,255,255,.35))
+drop-shadow(0 0 40px rgba(255,212,92,.25));
+
+animation:logoFloat 4s ease-in-out infinite;
+}
+
+.logos img:nth-child(2){
+
+animation-delay:1.5s;
+}
+
+@keyframes logoFloat{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-18px);
+}
+
+}
+
+/* ЛИНИЯ */
+
+.gold-line{
+
+width:360px;
+height:2px;
+
+margin-bottom:35px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+#00eaff,
+#ffd45c,
+transparent
+);
+
+box-shadow:
+
+0 0 25px #00eaff,
+0 0 20px rgba(255,212,92,.8);
+}
+
+/* ТЕКСТ */
+
+.title{
+
+font-size:64px;
+
+font-weight:bold;
+
+text-transform:uppercase;
+
+line-height:1.35;
+
+letter-spacing:2px;
+
+color:white;
+
+text-shadow:
+
+0 0 20px rgba(255,255,255,.25),
+0 0 40px rgba(0,255,255,.45),
+0 0 35px rgba(255,212,92,.35);
+}
+
+@media(max-width:900px){
+
+.logos{
+gap:35px;
+}
+
+.logos img{
+width:220px;
+}
+
+.title{
+font-size:30px;
+}
+
+.gold-line{
+width:150px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENERGY BACKGROUND -->
+
+<div class="bg">
+
+<div class="core"></div>
+
+<div class="ring"></div>
+<div class="ring"></div>
+<div class="ring"></div>
+
+<div class="energy-line"></div>
+<div class="energy-line"></div>
+<div class="energy-line"></div>
+<div class="energy-line"></div>
+
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="container">
+
+<div class="logos">
+
+<img src="1.png" alt="">
+<img src="2.png" alt="">
+
+</div>
+
+<div class="gold-line"></div>
+
+<div class="title">
+
+ДОБРО ПОЖАЛОВАТЬ В ГУП «УМНЫЙ ГОРОД»
+
+</div>
+
+</div>
+
+</body>
+</html>
