@@ -339,7 +339,60 @@ canvas{
 /* ANIMATION */
 /* ========================= */
 
+@keyframes circleMove{
 
+    0%{
+        top:-400px;
+        right:-400px;
+
+        opacity:0;
+
+        transform:
+        scale(0.3)
+        rotate(-40deg);
+    }
+
+    4%{
+        top:50%;
+        right:50%;
+
+        opacity:1;
+
+        transform:
+        translate(50%,-50%)
+        scale(1)
+        rotate(0deg);
+    }
+
+    9%{
+        top:50%;
+        right:50%;
+
+        opacity:1;
+
+        transform:
+        translate(50%,-50%)
+        scale(1)
+        rotate(0deg);
+    }
+
+    14%{
+        top:120%;
+        right:-400px;
+
+        opacity:0;
+
+        transform:
+        scale(0.4)
+        rotate(120deg);
+    }
+
+    100%{
+        top:120%;
+        right:-400px;
+        opacity:0;
+    }
+}
 
 /* ========================= */
 /* MOBILE */
@@ -413,7 +466,8 @@ canvas{
 
     <div class="logo-carousel">
 
-        <!-- 1 -->
+        <!-- КОПИРУЙ ТАКИЕ БЛОКИ ДЛЯ ВСЕХ ИКОНОК -->
+
         <div class="logo-item">
             <div class="icon-bg"></div>
             <div class="icon-content">
@@ -422,7 +476,6 @@ canvas{
             </div>
         </div>
 
-        <!-- 2 -->
         <div class="logo-item">
             <div class="icon-bg"></div>
             <div class="icon-content">
@@ -431,7 +484,6 @@ canvas{
             </div>
         </div>
 
-        <!-- 3 -->
         <div class="logo-item">
             <div class="icon-bg"></div>
             <div class="icon-content">
@@ -440,7 +492,6 @@ canvas{
             </div>
         </div>
 
-        <!-- 4 -->
         <div class="logo-item">
             <div class="icon-bg"></div>
             <div class="icon-content">
@@ -449,120 +500,11 @@ canvas{
             </div>
         </div>
 
-        <!-- 5 -->
         <div class="logo-item">
             <div class="icon-bg"></div>
             <div class="icon-content">
                 <img src="5.png">
                 <h3>Иқтисоди ҳушманд</h3>
-            </div>
-        </div>
-
-        <!-- 6 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="6.png">
-                <h3>Харитаи Электрони</h3>
-            </div>
-        </div>
-
-        <!-- 7 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="7.png">
-                <h3>Неруи ҳушманд</h3>
-            </div>
-        </div>
-
-        <!-- 8 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="8.png">
-                <h3>Шаҳри сабз</h3>
-            </div>
-        </div>
-
-        <!-- 9 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="9.png">
-                <h3>Шаҳри бехатар</h3>
-            </div>
-        </div>
-
-        <!-- 10 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="10.png">
-                <h3>Пардохти ҳушманд</h3>
-            </div>
-        </div>
-
-        <!-- 11 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="11.png">
-                <h3>Амнияти Киберӣ</h3>
-            </div>
-        </div>
-
-        <!-- 12 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="12.png">
-                <h3>Истгоҳи ҳушманд</h3>
-            </div>
-        </div>
-
-        <!-- 13 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="13.png">
-                <h3>Wifi-и ройгон</h3>
-            </div>
-        </div>
-
-        <!-- 14 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="14.png">
-                <h3>Шаҳрванди фаъол</h3>
-            </div>
-        </div>
-
-        <!-- 15 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="15.png">
-                <h3>Сутунпояҳои махсуси таъинотӣ</h3>
-            </div>
-        </div>
-
-        <!-- 16 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="16.png">
-                <h3>Барномаи электронии eTIB</h3>
-            </div>
-        </div>
-
-        <!-- 17 -->
-        <div class="logo-item">
-            <div class="icon-bg"></div>
-            <div class="icon-content">
-                <img src="1.png">
-                <h3>Барномаи электронии eDonish</h3>
             </div>
         </div>
 
@@ -672,14 +614,6 @@ function draw(){
             d.vy+=(dy/md)*0.015;
         }
 
-        const spd=Math.sqrt(d.vx*d.vx+d.vy*d.vy);
-
-        if(spd>1.5){
-
-            d.vx*=1.5/spd;
-            d.vy*=1.5/spd;
-        }
-
         d.x+=d.vx;
         d.y+=d.vy;
 
@@ -720,25 +654,16 @@ function draw(){
 
     for(const d of dots){
 
-        const dx=mouse.x-d.x;
-        const dy=mouse.y-d.y;
-
-        const near=
-        Math.sqrt(dx*dx+dy*dy)<MOUSE_R;
-
-        const r=near ? d.r*2.4 : d.r;
-
         const g=ctx.createRadialGradient(
             d.x,
             d.y,
             0,
             d.x,
             d.y,
-            r*3
+            d.r*3
         );
 
         g.addColorStop(0,`hsla(${d.hue},100%,80%,0.9)`);
-        g.addColorStop(0.4,`hsla(${d.hue},100%,60%,0.3)`);
         g.addColorStop(1,`hsla(${d.hue},100%,50%,0)`);
 
         ctx.beginPath();
@@ -746,27 +671,12 @@ function draw(){
         ctx.arc(
             d.x,
             d.y,
-            r*3,
+            d.r*3,
             0,
             Math.PI*2
         );
 
         ctx.fillStyle=g;
-        ctx.fill();
-
-        ctx.beginPath();
-
-        ctx.arc(
-            d.x,
-            d.y,
-            r,
-            0,
-            Math.PI*2
-        );
-
-        ctx.fillStyle=
-        `hsla(${d.hue},100%,80%,${near ? 1 : 0.85})`;
-
         ctx.fill();
     }
 
